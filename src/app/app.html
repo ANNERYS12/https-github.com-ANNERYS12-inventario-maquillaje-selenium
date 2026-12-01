@@ -1,7 +1,11 @@
-<nav>
-  <a routerLink="/registrar">Registrar</a>
-  <a routerLink="/productos">Productos</a>
-</nav>
+<app-perfil-menu />
+
+@if (auth.estaLogueado()) {
+  <nav>
+    <a routerLink="/registrar">Registrar</a>
+    <a routerLink="/productos">Productos</a>
+  </nav>
+}
 
 <main class="contenedor">
   <router-outlet />
