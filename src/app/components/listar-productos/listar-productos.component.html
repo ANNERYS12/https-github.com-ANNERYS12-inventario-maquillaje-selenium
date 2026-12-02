@@ -36,7 +36,7 @@
             <td>{{ p.precio }}</td>
             <td>{{ p.stock }}</td>
             <td>
-              <a [attr.href]="'/editar/' + p.id" class="enlace-tabla">Editar</a>
+              <a [routerLink]="['/editar', p.id]" class="enlace-tabla">Editar</a>
               <button type="button" class="peligro" (click)="eliminar(p)">Eliminar</button>
             </td>
           </tr>
