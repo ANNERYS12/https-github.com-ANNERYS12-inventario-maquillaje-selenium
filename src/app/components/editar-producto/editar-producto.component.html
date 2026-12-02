@@ -1,49 +1,49 @@
 <div class="tarjeta">
   @if (noEncontrado) {
-    <h2>Producto no encontrado</h2>
+    <h2 id="titulo-no-encontrado">Producto no encontrado</h2>
     <p>No existe un producto con ese ID.</p>
     <a routerLink="/productos" class="enlace">Volver a productos</a>
   } @else if (actualizado) {
-    <h2>✔ Producto actualizado</h2>
+    <h2 id="titulo-actualizado">✔ Producto actualizado</h2>
     <p class="mensaje">Los cambios se guardaron correctamente.</p>
 
     <div class="confirmacion">
-      <p><strong>ID:</strong> {{ id }}</p>
-      <p><strong>Nombre:</strong> {{ nombre }}</p>
-      <p><strong>Categoría:</strong> {{ categoria }}</p>
-      <p><strong>Precio:</strong> {{ precio }}</p>
-      <p><strong>Stock:</strong> {{ stock }}</p>
+      <p><strong>ID:</strong> <span id="conf-id">{{ id }}</span></p>
+      <p><strong>Nombre:</strong> <span id="conf-nombre">{{ nombre }}</span></p>
+      <p><strong>Categoría:</strong> <span id="conf-categoria">{{ categoria }}</span></p>
+      <p><strong>Precio:</strong> <span id="conf-precio">{{ precio }}</span></p>
+      <p><strong>Stock:</strong> <span id="conf-stock">{{ stock }}</span></p>
     </div>
 
-    <a routerLink="/productos" class="enlace">Volver a productos</a>
+    <a id="enlace-volver" routerLink="/productos" class="enlace">Volver a productos</a>
   } @else {
-    <h2>Editar producto #{{ id }}</h2>
+    <h2 id="titulo-editar">Editar producto #{{ id }}</h2>
 
     <label>Nombre
-      <input [(ngModel)]="nombre" />
+      <input id="nombre" [(ngModel)]="nombre" />
     </label>
 
     <p class="etiqueta">Categoría</p>
     <div class="chips">
       @for (c of categorias; track c) {
-        <button type="button" class="chip" [class.activo]="categoria === c" (click)="seleccionar(c)">
+        <button type="button" class="chip" [attr.data-categoria]="c" [class.activo]="categoria === c" (click)="seleccionar(c)">
           {{ c }}
         </button>
       }
     </div>
 
     <label>Precio
-      <input type="number" [(ngModel)]="precio" />
+      <input id="precio" type="number" [(ngModel)]="precio" />
     </label>
 
     <label>Stock
-      <input type="number" [(ngModel)]="stock" />
+      <input id="stock" type="number" [(ngModel)]="stock" />
     </label>
 
-    <button (click)="guardar()">Guardar cambios</button>
-    <a routerLink="/productos" class="enlace">Cancelar</a>
+    <button id="btn-guardar-cambios" (click)="guardar()">Guardar cambios</button>
+    <a id="enlace-cancelar" routerLink="/productos" class="enlace">Cancelar</a>
     @if (error) {
-      <p class="error">{{ error }}</p>
+      <p class="error" id="mensaje-error">{{ error }}</p>
     }
   }
 </div>
