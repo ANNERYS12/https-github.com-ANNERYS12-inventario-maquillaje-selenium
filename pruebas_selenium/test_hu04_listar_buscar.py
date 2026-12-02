@@ -27,12 +27,10 @@ def preparar_inventario(driver):
 
 
 def nombres_en_tabla(driver):
-    driver.implicitly_wait(0)
-    try:
-        celdas = driver.find_elements(By.CSS_SELECTOR, "table tbody tr td:nth-child(2)")
-        return [c.text for c in celdas]
-    finally:
-        driver.implicitly_wait(5)
+    return driver.execute_script(
+        "return Array.from(document.querySelectorAll("
+        "'table tbody tr td:nth-child(2)')).map(c => c.textContent.trim());"
+    )
 
 
 def esperar_que(driver, condicion):
