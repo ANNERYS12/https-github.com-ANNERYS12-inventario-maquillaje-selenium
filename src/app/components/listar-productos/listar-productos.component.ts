@@ -6,7 +6,7 @@ import { ProductoService } from '../../services/producto.service';
 
 @Component({
   selector: 'app-listar-productos',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './listar-productos.component.html'
 })
 export class ListarProductosComponent implements OnInit {
