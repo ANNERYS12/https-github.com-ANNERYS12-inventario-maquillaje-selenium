@@ -1,47 +1,47 @@
 <div class="tarjeta">
   @if (registrado) {
-    <h2>✔ Producto registrado</h2>
-    <p class="mensaje">El producto se guardó correctamente.</p>
+    <h2 id="titulo-exito">✔ Producto registrado</h2>
+    <p class="mensaje" id="mensaje-exito">El producto se guardó correctamente.</p>
 
-    <div class="confirmacion">
-      <p><strong>ID:</strong> {{ registrado.id }}</p>
-      <p><strong>Nombre:</strong> {{ registrado.nombre }}</p>
-      <p><strong>Categoría:</strong> {{ registrado.categoria }}</p>
-      <p><strong>Precio:</strong> {{ registrado.precio }}</p>
-      <p><strong>Stock:</strong> {{ registrado.stock }}</p>
+    <div class="confirmacion" id="confirmacion">
+      <p><strong>ID:</strong> <span id="conf-id">{{ registrado.id }}</span></p>
+      <p><strong>Nombre:</strong> <span id="conf-nombre">{{ registrado.nombre }}</span></p>
+      <p><strong>Categoría:</strong> <span id="conf-categoria">{{ registrado.categoria }}</span></p>
+      <p><strong>Precio:</strong> <span id="conf-precio">{{ registrado.precio }}</span></p>
+      <p><strong>Stock:</strong> <span id="conf-stock">{{ registrado.stock }}</span></p>
     </div>
 
-    <p>Productos registrados en total: <strong>{{ total }}</strong></p>
+    <p>Productos registrados en total: <strong id="conf-total">{{ total }}</strong></p>
 
-    <button (click)="nuevoRegistro()">Registrar nuevo producto</button>
-    <a routerLink="/productos" class="enlace">Ver productos</a>
+    <button id="btn-nuevo-registro" (click)="nuevoRegistro()">Registrar nuevo producto</button>
+    <a id="enlace-ver-productos" routerLink="/productos" class="enlace">Ver productos</a>
   } @else {
     <h2>Registrar producto</h2>
 
     <label>Nombre
-      <input [(ngModel)]="nombre" placeholder="Ej: Labial mate rojo" />
+      <input id="nombre" [(ngModel)]="nombre" placeholder="Ej: Labial mate rojo" />
     </label>
 
     <p class="etiqueta">Categoría</p>
     <div class="chips">
       @for (c of categorias; track c) {
-        <button type="button" class="chip" [class.activo]="categoria === c" (click)="seleccionar(c)">
+        <button type="button" class="chip" [attr.data-categoria]="c" [class.activo]="categoria === c" (click)="seleccionar(c)">
           {{ c }}
         </button>
       }
     </div>
 
     <label>Precio
-      <input type="number" [(ngModel)]="precio" placeholder="Ej: 350" />
+      <input id="precio" type="number" [(ngModel)]="precio" placeholder="Ej: 350" />
     </label>
 
     <label>Stock
-      <input type="number" [(ngModel)]="stock" placeholder="Ej: 20" />
+      <input id="stock" type="number" [(ngModel)]="stock" placeholder="Ej: 20" />
     </label>
 
-    <button (click)="guardar()">Guardar producto</button>
+    <button id="btn-guardar" (click)="guardar()">Guardar producto</button>
     @if (error) {
-      <p class="error">{{ error }}</p>
+      <p class="error" id="mensaje-error">{{ error }}</p>
     }
   }
 </div>
