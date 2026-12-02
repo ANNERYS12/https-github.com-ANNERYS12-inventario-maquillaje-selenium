@@ -4,6 +4,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from conftest import URL_BASE
+from selenium.common.exceptions import TimeoutException
 
 
 def iniciar_sesion(driver, usuario="admin", clave="12345"):
@@ -52,3 +53,21 @@ def abrir_edicion(driver, nombre):
     )
     driver.find_element(By.XPATH, xpath).click()
     WebDriverWait(driver, 5).until(EC.url_contains("/editar/"))
+
+def aceptar_alerta_si_existe(driver):
+    try:
+        WebDriverWait(driver, 2).until(EC.alert_is_present())
+        driver.switch_to.alert.accept()
+    except TimeoutException:
+        pass
+
+
+def eliminar_producto(driver, nombre):
+    xpath_fila = f"//tr[td[normalize-space()='{nombre}']]"
+    driver.find_element(
+        By.XPATH, xpath_fila + "//button[contains(@class, 'peligro')]"
+    ).click()
+    aceptar_alerta_si_existe(driver)
+    WebDriverWait(driver, 5).until(
+        EC.invisibility_of_element_located((By.XPATH, xpath_fila))
+    )
