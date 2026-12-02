@@ -1,6 +1,8 @@
 import os
+import time
 import pytest
 from selenium import webdriver
+from selenium.common.exceptions import WebDriverException
 
 URL_BASE = "http://localhost:4200"
 CARPETA_CAPTURAS = os.path.join(os.path.dirname(__file__), "capturas")
@@ -8,7 +10,15 @@ CARPETA_CAPTURAS = os.path.join(os.path.dirname(__file__), "capturas")
 
 @pytest.fixture
 def driver():
-    d = webdriver.Chrome()
+    d = None
+    for intento in range(3):
+        try:
+            d = webdriver.Chrome()
+            break
+        except WebDriverException:
+            time.sleep(3)
+    if d is None:
+        pytest.fail("No se pudo iniciar Chrome después de 3 intentos")
     d.maximize_window()
     d.implicitly_wait(5)
     yield d
