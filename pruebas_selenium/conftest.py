@@ -8,29 +8,21 @@ URL_BASE = "http://localhost:4200"
 CARPETA_CAPTURAS = os.path.join(os.path.dirname(__file__), "capturas")
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def driver():
     d = None
-    for intento in range(5):
+    for intento in range(3):
         try:
             d = webdriver.Chrome()
             break
         except WebDriverException:
             time.sleep(3)
     if d is None:
-        pytest.fail("No se pudo iniciar Chrome después de 5 intentos")
+        pytest.fail("No se pudo iniciar Chrome después de 3 intentos")
     d.maximize_window()
     d.implicitly_wait(5)
     yield d
     d.quit()
-
-
-@pytest.fixture(autouse=True)
-def limpiar_estado(driver):
-    driver.get(URL_BASE)
-    driver.delete_all_cookies()
-    driver.execute_script("window.localStorage.clear(); window.sessionStorage.clear();")
-    yield
 
 
 @pytest.hookimpl(hookwrapper=True)
