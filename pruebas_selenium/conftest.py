@@ -25,6 +25,14 @@ def driver():
     d.quit()
 
 
+@pytest.fixture(autouse=True)
+def limpiar_estado(driver):
+    driver.get(URL_BASE)
+    driver.delete_all_cookies()
+    driver.execute_script("window.localStorage.clear(); window.sessionStorage.clear();")
+    yield
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     resultado = yield
