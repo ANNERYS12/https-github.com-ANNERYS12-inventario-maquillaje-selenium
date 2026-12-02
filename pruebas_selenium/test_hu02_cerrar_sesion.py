@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from conftest import URL_BASE
+from selenium.common.exceptions import TimeoutException
 
 
 def hacer_login(driver, usuario, clave):
@@ -14,11 +15,21 @@ def hacer_login(driver, usuario, clave):
 
 
 def cerrar_sesion(driver):
-    icono = driver.find_element(By.ID, "icono-perfil")
-    ActionChains(driver).move_to_element(icono).perform()
-    boton = WebDriverWait(driver, 5).until(
-        EC.visibility_of_element_located((By.ID, "btn-cerrar-sesion"))
+    icono = WebDriverWait(driver, 5).until(
+        EC.visibility_of_element_located((By.ID, "icono-perfil"))
     )
+    boton = None
+    for _ in range(3):
+        try:
+            zona = driver.find_element(By.TAG_NAME, "main")
+            ActionChains(driver).move_to_element(zona).move_to_element(icono).perform()
+            boton = WebDriverWait(driver, 3).until(
+                EC.visibility_of_element_located((By.ID, "btn-cerrar-sesion"))
+            )
+            break
+        except TimeoutException:
+            continue
+    assert boton is not None, "El menú de cerrar sesión no se desplegó"
     boton.click()
     WebDriverWait(driver, 5).until(EC.url_contains("/login"))
 
