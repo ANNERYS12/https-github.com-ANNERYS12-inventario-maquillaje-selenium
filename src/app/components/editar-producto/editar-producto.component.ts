@@ -5,7 +5,7 @@ import { ProductoService } from '../../services/producto.service';
 
 @Component({
   selector: 'app-editar-producto',
-  imports: [FormsModule],
+    imports: [FormsModule, RouterLink],
   templateUrl: './editar-producto.component.html'
 })
 export class EditarProductoComponent implements OnInit {
